@@ -1,0 +1,257 @@
+# ============================================================
+#  AstraXRace - định nghĩa chủng tộc, nội tại và BUFF
+#
+#  stats:    (TẤT CẢ race dùng chung chỉ số gốc 20 HP / 1.0 / 1.0 / 0 / 0 / 5% - khác biệt nằm ở nội tại + buff)
+#            health (HP, 20 = 10 tim), speed (1.0 = bình thường), strength (hệ số sát thương),
+#            jump (+% độ cao nhảy, 0.2 = +20%), knockback-resistance (0..1), critical-chance (0..1)
+#  (Không còn độ hiếm: mọi race có chỉ số gốc và tỉ lệ roll ngang nhau)
+#  growth:   chỉ số cộng thêm MỖI cấp race
+#  passives: nội tại luôn bật (xem README)
+#  buffs:    buff TỰ ĐỘNG khi đúng điều kiện và đủ cấp mở khóa (không cần bấm gì)
+#            condition: ALWAYS IN_WATER UNDERGROUND NIGHT DAY LOW_HEALTH FULL_HEALTH IN_NETHER IN_END
+#                       IN_RAIN SNEAKING SPRINTING ON_FIRE HIGH_ALTITUDE
+#            tác dụng:  effects (potion), damage-multiplier (sát thương gây ra), defense-multiplier (sát thương nhận,
+#                       <1 = giảm; >1 = điểm yếu), regen (HP/giây), on-kill, on-hurt
+#  cosmetic: cánh / vật phẩm đi theo / đuôi nhận dạng (xem README mục Cosmetic)
+#  Hiệu ứng potion dùng ID Minecraft: SPEED, STRENGTH, RESISTANCE, REGENERATION, WITHER, SLOWNESS, JUMP_BOOST,
+#  ABSORPTION, SLOW_FALLING, NIGHT_VISION... ; riêng type FIRE = đốt cháy (duration = tick)
+#  Với buff theo điều kiện, để duration: 40 (tự gia hạn mỗi giây); NIGHT_VISION dùng 260 để không nhấp nháy.
+# ============================================================
+#
+#  Passive mới (luôn bật, không cần buff):
+#    damage-multiplier / defense-multiplier : nhân sát thương gây ra / nhận vào (0.95 = -5%, 1.05 = +5%)
+#    heal-multiplier / natural-regen-multiplier : hiệu quả hồi máu mọi nguồn / chỉ hồi tự nhiên
+#    heal-bonus-cooldown-ticks : nếu heal-multiplier > 1, phần thưởng chỉ áp dụng mỗi N tick
+#    debuff-resistance : rút ngắn thời gian hiệu ứng xấu (0.08 = -8%)
+#  Chỉ số mới: stats.attack-speed (1.05 = +5% tốc độ đánh)
+
+races:
+
+  human:
+    display-name: '&f&lHuman'
+    icon: PLAYER_HEAD
+    gui-slot: 11
+    description:
+      - '&7Chủng tộc linh hoạt, thích nghi'
+      - '&7tốt với mọi tình huống.'
+    stats: {health: 20.0, speed: 1.05, strength: 1.0, jump: 0.0, knockback-resistance: 0.0, critical-chance: 0.05, attack-speed: 1.0}
+    growth: {health: 0.2, speed: 0.0004, strength: 0.005}
+    strengths:
+      - '+5% tốc độ di chuyển'
+      - '+5% kinh nghiệm nhận được (Race EXP và EXP thường)'
+    weaknesses:
+      - 'Không có kháng đặc biệt'
+      - 'Không có chỉ số chiến đấu vượt trội'
+    passives:
+      exp-bonus: 0.05
+      vanilla-exp-bonus: 0.05
+    cosmetic:
+      parts:
+        shield:
+          type: FIXED
+          item: SHIELD
+          scale: 0.9
+          up: 1.3
+          back: 0.7
+
+  cyborg:
+    display-name: '&b&lCyborg'
+    icon: IRON_BLOCK
+    gui-slot: 13
+    description:
+      - '&7Chủng tộc công nghệ, chiến đấu chính xác'
+      - '&7và kháng hiệu ứng bất lợi.'
+    stats: {health: 19.0, speed: 1.0, strength: 1.0, jump: 0.0, knockback-resistance: 0.0, critical-chance: 0.05, attack-speed: 1.05}
+    growth: {health: 0.2, speed: 0.0004, strength: 0.005}
+    strengths:
+      - '+5% tốc độ đánh'
+      - '+8% kháng hiệu ứng bất lợi (rút ngắn thời gian hiệu ứng xấu)'
+      - '+5% sát thương tầm xa (cung, nỏ)'
+    weaknesses:
+      - '-5% máu tối đa'
+      - '-5% tốc độ hồi máu tự nhiên'
+    passives:
+      bow-damage-multiplier: 1.05
+      debuff-resistance: 0.08
+      natural-regen-multiplier: 0.95
+    cosmetic:
+      parts:
+        drone:
+          type: FOLLOWER
+          item: OBSERVER
+          scale: 0.3
+          side: 0.7
+          up: 1.8
+          back: 1.2
+          follow-speed: 0.22
+          bob: {amplitude: 0.05, speed: 0.14}
+          billboard: CENTER
+      particles:
+        spark: {type: ELECTRIC_SPARK, count: 1, spread: 0.3, speed: 0.01, interval: 18, at: BACK, moving-only: true}
+
+  angel:
+    display-name: '&e&lAngel'
+    icon: FEATHER
+    gui-slot: 15
+    description:
+      - '&7Thiên sứ thiên về hồi phục'
+      - '&7và sinh tồn.'
+    stats: {health: 20.0, speed: 1.0, strength: 1.0, jump: 0.0, knockback-resistance: 0.0, critical-chance: 0.05, attack-speed: 1.0}
+    growth: {health: 0.2, speed: 0.0004, strength: 0.005}
+    strengths:
+      - '+8% hiệu quả hồi máu'
+      - 'Giảm 5% sát thương nhận vào'
+      - 'Giảm 10% sát thương khi rơi'
+    weaknesses:
+      - '-5% sát thương gây ra'
+      - 'Phần thưởng hồi máu có thời gian chờ riêng (2 giây)'
+    passives:
+      heal-multiplier: 1.08
+      heal-bonus-cooldown-ticks: 40
+      defense-multiplier: 0.95
+      damage-multiplier: 0.95
+      damage-taken: {FALL: 0.9}
+    cosmetic:
+      parts:
+        wings:
+          type: FIXED
+          item: FEATHER
+          mirror: true
+          scale: 1.4
+          side: 0.1
+          up: 1.3
+          back: 0.7
+          tilt: 20
+          spread: 20
+          pivot: 1.0
+          flap: {amplitude: 12, speed: 0.14, air-multiplier: 1.8}
+        halo:
+          type: FIXED
+          item: GOLD_NUGGET
+          scale: 0.8
+          up: 2.3
+          back: 0.0
+          pitch: 90
+      particles:
+        glow: {type: END_ROD, count: 1, spread: 0.3, speed: 0.01, interval: 16, at: BACK}
+
+  golem:
+    display-name: '&7&lGolem'
+    icon: STONE_BRICKS
+    gui-slot: 20
+    description:
+      - '&7Thạch nhân cơ thể đá cứng cáp,'
+      - '&7chuyên phòng thủ và chống chịu.'
+    stats: {health: 22.0, speed: 0.9, strength: 1.0, jump: 0.0, knockback-resistance: 0.0, critical-chance: 0.05, attack-speed: 0.95}
+    growth: {health: 0.2, speed: 0.0004, strength: 0.005}
+    strengths:
+      - '+10% máu tối đa'
+      - '+8% kháng sát thương'
+      - 'Miễn nhiễm hiệu ứng làm chậm (Slowness)'
+    weaknesses:
+      - '-10% tốc độ di chuyển'
+      - '-5% tốc độ đánh'
+    passives:
+      defense-multiplier: 0.92
+      immune-effects: [SLOWNESS]
+    cosmetic:
+      parts:
+        shoulders:
+          type: FIXED
+          item: STONE_BRICKS
+          mirror: true
+          scale: 0.4
+          side: 0.5
+          up: 1.55
+          back: 0.0
+        core:
+          type: FOLLOWER
+          item: MOSSY_COBBLESTONE
+          scale: 0.3
+          side: 0.7
+          up: 1.8
+          back: 1.2
+          follow-speed: 0.2
+          bob: {amplitude: 0.04, speed: 0.1}
+          billboard: CENTER
+
+  beastkin:
+    display-name: '&6&lBeastkin'
+    icon: BONE
+    gui-slot: 22
+    description:
+      - '&7Thú nhân mang bản năng săn mồi,'
+      - '&7thiên về tốc độ và cận chiến.'
+    stats: {health: 19.0, speed: 1.08, strength: 1.0, jump: 0.0, knockback-resistance: 0.0, critical-chance: 0.05, attack-speed: 1.05}
+    growth: {health: 0.2, speed: 0.0004, strength: 0.005}
+    strengths:
+      - '+8% tốc độ di chuyển'
+      - '+7% sát thương cận chiến'
+      - '+5% tốc độ đánh'
+    weaknesses:
+      - '-5% máu tối đa'
+      - '-5% kháng sát thương (nhận thêm 5% sát thương)'
+    passives:
+      melee-damage-multiplier: 1.07
+      defense-multiplier: 1.05
+    cosmetic:
+      parts:
+        tail:
+          type: TAIL
+          item: ORANGE_DYE
+          end-item: WHITE_DYE
+          segments: 5
+          spacing: 0.25
+          scale: 0.5
+          end-scale: 0.35
+          up: 0.7
+          back: 0.55
+          wiggle: 0.12
+          billboard: CENTER
+
+  dragon:
+    display-name: '&5&lDragon'
+    icon: DRAGON_HEAD
+    gui-slot: 24
+    description:
+      - '&7Long tộc mang huyết mạch rồng,'
+      - '&7chiến đấu đa dụng.'
+    stats: {health: 21.0, speed: 0.95, strength: 1.0, jump: 0.0, knockback-resistance: 0.0, critical-chance: 0.05, attack-speed: 1.0}
+    growth: {health: 0.2, speed: 0.0004, strength: 0.005}
+    strengths:
+      - '+5% sát thương cận chiến'
+      - '+10% kháng lửa (lửa, dung nham, sàn nóng)'
+      - '+5% máu tối đa'
+    weaknesses:
+      - '-5% tốc độ di chuyển'
+      - '-5% hiệu quả hồi máu'
+    passives:
+      melee-damage-multiplier: 1.05
+      heal-multiplier: 0.95
+      damage-taken: {FIRE: 0.9, FIRE_TICK: 0.9, LAVA: 0.9, HOT_FLOOR: 0.9}
+    cosmetic:
+      parts:
+        wings:
+          type: WINGS
+          span: 1.0
+          fingers: 3
+          side: 0.12
+          up: 1.3
+          back: 0.4
+          angle: 30
+          flap: {amplitude: 20, speed: 0.2, air-multiplier: 1.7}
+          bone: {particle: DUST, color: '#2B0A3D', size: 0.9}
+          membrane: {particle: DUST, color: '#7A22C9', size: 0.7}
+          tip: {particle: END_ROD}
+        head:
+          type: FOLLOWER
+          item: DRAGON_HEAD
+          scale: 0.4
+          side: 0.7
+          up: 1.8
+          back: 1.3
+          follow-speed: 0.22
+          bob: {amplitude: 0.06, speed: 0.15}
+          billboard: CENTER
+      particles:
+        ender: {type: PORTAL, count: 3, spread: 0.4, speed: 0.3, interval: 8, at: BACK}
