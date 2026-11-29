@@ -203,3 +203,12 @@ Mỗi tộc là các chỉ số % cố định (không buff theo điều kiện)
 - Chỉ số gốc cộng growth theo cấp giống nhau cho mọi tộc; các chỉ số nâng cấp đều có giới hạn cấp (`upgrades.*.max-level`) và `leveling.max-level`, nên không cộng dồn vô hạn.
 - Passive mới trong `races.yml`: `damage-multiplier`, `defense-multiplier`, `heal-multiplier`, `natural-regen-multiplier`, `heal-bonus-cooldown-ticks`, `debuff-resistance` (tối đa 0.9), và `stats.attack-speed`.
 - Hệ thống skill/hồi chiêu không tồn tại trong bản này nên "+5% tốc độ hồi chiêu" của Human chưa có tác dụng.
+
+## Cập nhật cấu hình (config update)
+
+- Mỗi file mặc định (`config.yml`, `races.yml`, `messages.yml`) có khóa `config-version`. Khi nâng cấp plugin, file trên server có version thấp hơn (hoặc chưa có) sẽ được cập nhật **tự động** lúc khởi động / `/race reload` nếu `config-update.auto: true`.
+- `config.yml` và `messages.yml`: chỉ bổ sung các khóa còn thiếu, giữ nguyên giá trị bạn đã chỉnh (nhóm `config-update.keep-sections` như `exp.mobs`, `roll.rarities` không bị thêm khóa mặc định).
+- `races.yml`: ghi đè bằng bản mới (`config-update.races: replace`) hoặc giữ nguyên (`keep`). Người chơi đang giữ race không còn tồn tại trong bản mới cần chọn lại race.
+- Mọi lần cập nhật đều sao lưu bản cũ vào `plugins/AstraXRace/backups/` (tên có version và thời gian).
+- Lệnh admin: `/race updateconfig` (hoặc `check`) xem file nào cũ; `/race updateconfig apply` cập nhật và tải lại plugin.
+- Nhà phát triển: tăng `config-version` trong file mặc định mỗi khi đổi cấu trúc cấu hình.

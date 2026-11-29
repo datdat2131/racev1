@@ -1,7 +1,8 @@
+config-version: 2
 # ============================================================
 #  AstraXRace - định nghĩa chủng tộc, nội tại và BUFF
 #
-#  stats:    (TẤT CẢ race dùng chung chỉ số gốc 20 HP / 1.0 / 1.0 / 0 / 0 / 5% - khác biệt nằm ở nội tại + buff)
+#  stats:    chỉ số gốc của tộc (buff/điểm yếu dạng % nằm ở đây và ở passives)
 #            health (HP, 20 = 10 tim), speed (1.0 = bình thường), strength (hệ số sát thương),
 #            jump (+% độ cao nhảy, 0.2 = +20%), knockback-resistance (0..1), critical-chance (0..1)
 #  (Không còn độ hiếm: mọi race có chỉ số gốc và tỉ lệ roll ngang nhau)

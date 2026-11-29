@@ -3,6 +3,21 @@
 #  Sửa xong dùng /race reload (đổi storage.type cần restart server)
 # ============================================================
 
+# Phiên bản file cấu hình (đừng sửa). Khi nâng cấp plugin, file có version thấp hơn sẽ được cập nhật.
+config-version: 2
+
+# ---------------- Tự động cập nhật cấu hình ----------------
+# Khi khởi động / reload, file nào cũ hơn bản trong plugin sẽ được cập nhật, bản cũ sao lưu vào thư mục backups/.
+# - config.yml, messages.yml: chỉ BỔ SUNG khóa còn thiếu, giữ nguyên giá trị bạn đã chỉnh.
+# - races.yml: ghi đè bằng bản mới (replace) hoặc giữ nguyên (keep).
+# Lệnh thủ công: /race updateconfig (xem trạng thái) | /race updateconfig apply (cập nhật + tải lại)
+config-update:
+  auto: true
+  races: replace                # replace | keep
+  keep-sections:                # nhóm khóa do server tự định nghĩa, không bổ sung khóa mặc định vào
+    - exp.mobs
+    - roll.rarities
+
 storage:
   type: sqlite              # sqlite (players.db) | yaml (players.yml)
   autosave-minutes: 5

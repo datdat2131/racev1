@@ -1,3 +1,4 @@
+config-version: 2
 # Thông báo AstraXRace. Hỗ trợ mã màu & và hex &#RRGGBB. {placeholder} được thay tự động.
 
 prefix: '&8[&dRace&8] &7'
@@ -11,6 +12,10 @@ data-not-loaded: '&cDữ liệu chưa được tải, hãy thử lại sau giây
 invalid-number: '&cSố không hợp lệ.'
 usage: '&cDùng: &e{usage}'
 reloaded: '&aĐã tải lại cấu hình (dữ liệu người chơi được giữ nguyên).'
+config-update-line: '&e{file}&7: v{from} → v{to} &8({action}, +{added} khóa, bản cũ: {backup})'
+config-update-none: '&aTất cả file cấu hình đã là bản mới nhất.'
+config-update-hint: '&7Dùng &e/race updateconfig apply &7để cập nhật (tự sao lưu vào thư mục backups).'
+config-update-done: '&aĐã cập nhật cấu hình và tải lại plugin.'
 prompt-choose: '&eBạn chưa có chủng tộc! Hãy chọn một chủng tộc để bắt đầu hành trình.'
 
 race-chosen: '&aBạn đã trở thành &r{race}&a!'
@@ -54,7 +59,7 @@ help:
   - '&e/race roll &7- Dùng Vé Roll Tộc (hoặc chuột phải vé)'
   - '&e/race pity &7- Xem số vé roll đang có'
   - '&e/race level [người] &7- Xem cấp'
-  - '&c/race reload | set <người> <race> | reset <người> | giveexp <người> <số> | ticket give <người> [số]'
+  - '&c/race reload | updateconfig [check|apply] | set <người> <race> | reset <người> | giveexp <người> <số> | ticket give <người> [số]'
 
 # ---------------- Vé roll tộc ----------------
 rarity-label: '&7Độ hiếm: {color}{name}'

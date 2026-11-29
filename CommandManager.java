@@ -16,7 +16,7 @@ import java.util.Locale;
 public final class CommandManager implements CommandExecutor, TabCompleter {
 
     private static final List<String> PLAYER_SUBS = List.of("choose", "info", "buffs", "upgrade", "level", "roll", "pity", "ticket", "help");
-    private static final List<String> ADMIN_SUBS = List.of("reload", "set", "reset", "giveexp");
+    private static final List<String> ADMIN_SUBS = List.of("reload", "updateconfig", "set", "reset", "giveexp");
 
     private final AstraXRace plugin;
 
@@ -54,6 +54,7 @@ public final class CommandManager implements CommandExecutor, TabCompleter {
             case "ticket" -> ticket(sender, args);
             case "level" -> level(sender, args);
             case "reload" -> reload(sender);
+            case "updateconfig" -> updateConfig(sender, args);
             case "set" -> set(sender, args);
             case "reset" -> reset(sender, args);
             case "giveexp" -> giveExp(sender, args);
@@ -239,6 +240,32 @@ public final class CommandManager implements CommandExecutor, TabCompleter {
         cm().send(sender, "reloaded");
     }
 
+    /** /race updateconfig [check|apply]: kiểm tra / cập nhật file cấu hình cũ (có sao lưu). */
+    private void updateConfig(CommandSender sender, String[] args) {
+        if (!admin(sender)) return;
+        boolean apply = args.length >= 2 && args[1].equalsIgnoreCase("apply");
+        ConfigUpdater up = new ConfigUpdater(plugin);
+        List<ConfigUpdater.Report> reports = apply ? up.apply() : up.check();
+        boolean any = false;
+        for (ConfigUpdater.Report r : reports) {
+            if (r.action().equals("up-to-date")) continue;
+            any = true;
+            cm().send(sender, "config-update-line", "file", r.file(), "from", String.valueOf(r.from()),
+                    "to", String.valueOf(r.to()), "action", r.action(), "added", String.valueOf(r.added()),
+                    "backup", r.backup() == null ? "-" : r.backup());
+        }
+        if (!any) {
+            cm().send(sender, "config-update-none");
+            return;
+        }
+        if (apply) {
+            plugin.reloadAll();
+            cm().send(sender, "config-update-done");
+        } else {
+            cm().send(sender, "config-update-hint");
+        }
+    }
+
     private void set(CommandSender sender, String[] args) {
         if (!admin(sender)) return;
         if (args.length < 3) {
@@ -319,6 +346,9 @@ public final class CommandManager implements CommandExecutor, TabCompleter {
         }
         if (args.length == 2) {
             switch (sub) {
+                case "updateconfig" -> {
+                    if (isAdmin) return filter(List.of("check", "apply"), args[1]);
+                }
                 case "choose" -> {
                     return filter(raceIds(), args[1]);
                 }

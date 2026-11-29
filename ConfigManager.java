@@ -40,7 +40,23 @@ public final class ConfigManager {
     public void load() {
         plugin.getDataFolder().mkdirs();
         plugin.saveDefaultConfig();
+        for (String n : new String[]{"races.yml", "messages.yml"}) {
+            if (!new File(plugin.getDataFolder(), n).exists()) plugin.saveResource(n, false);
+        }
         plugin.reloadConfig();
+        if (plugin.getConfig().getBoolean("config-update.auto", true)) {
+            for (ConfigUpdater.Report r : new ConfigUpdater(plugin).apply()) {
+                if (r.changed()) {
+                    plugin.getLogger().info("Đã cập nhật " + r.file() + " v" + r.from() + " -> v" + r.to()
+                            + " (" + r.action() + (r.added() > 0 ? ", +" + r.added() + " khóa" : "")
+                            + "), bản cũ: " + r.backup());
+                } else if (r.action().equals("kept") || r.action().equals("failed")) {
+                    plugin.getLogger().warning(r.file() + " cũ (v" + r.from() + " < v" + r.to() + ") nhưng "
+                            + r.action() + ". Dùng /race updateconfig để xem chi tiết.");
+                }
+            }
+            plugin.reloadConfig();
+        }
         config = plugin.getConfig();
         races = loadYaml("races.yml", false);
         messages = loadYaml("messages.yml", true);
